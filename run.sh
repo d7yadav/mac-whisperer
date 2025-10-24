@@ -1,4 +1,5 @@
 #!/bin/bash
 echo "$(dirname "$0")"
 source venv/bin/activate
-python whisper-dictation.py
+# Use multilingual model with English language for Indian accent support
+python whisper-dictation.py -l en
