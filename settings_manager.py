@@ -24,7 +24,8 @@ class SettingsManager:
         defaults = {
             'use_llm': True,
             'use_clipboard': False,
-            'model_name': 'small.en',
+            'model_name': 'small',  # Multilingual model for better accent support (including Indian English)
+            'language': 'en',  # English language code - works better with Indian accents using multilingual model
             'tone_preference': 'auto',  # 'auto', 'casual', 'professional', 'technical'
             'max_recording_time': 600,
             'ollama_api_url': 'http://localhost:11434/api/generate',  # Ollama API endpoint

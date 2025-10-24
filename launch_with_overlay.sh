@@ -52,6 +52,8 @@ echo "   • Configure overlay in menu bar"
 echo "   • LLM-powered grammar correction enabled"
 echo ""
 echo "⚙️  Settings:"
+echo "   • Model: base (multilingual - optimized for Indian accents)"
+echo "   • Language: English (en)"
 echo "   • Overlay position: $(python3 -c 'from settings_manager import SettingsManager; s=SettingsManager(); print(s.get(\"overlay_position\", \"bottom-right\"))')"
 echo "   • Text preview: $(python3 -c 'from settings_manager import SettingsManager; s=SettingsManager(); print(\"ON\" if s.get(\"overlay_show_text_preview\", True) else \"OFF\")')"
 echo ""
@@ -59,8 +61,8 @@ echo "Press Ctrl+C to stop the app"
 echo "======================================="
 echo ""
 
-# Run the app
-python whisper-dictation.py -m base.en -t 600
+# Run the app with multilingual model + English language for Indian accent optimization
+python whisper-dictation.py -m base -l en -t 600
 
 # Deactivate virtual environment on exit
 deactivate

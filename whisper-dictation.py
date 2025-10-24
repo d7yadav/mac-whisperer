@@ -562,20 +562,25 @@ def parse_args():
         'starts and stops dictation')
     parser.add_argument('-m', '--model_name', type=str,
                         choices=['tiny', 'tiny.en', 'base', 'base.en', 'small', 'small.en', 'medium', 'medium.en', 'large'],
-                        default='base',
+                        default='small',
                         help='Specify the whisper ASR model to use. Options: tiny, base, small, medium, or large. '
                         'To see the  most up to date list of models along with model size, memory footprint, and estimated '
                         'transcription speed check out this [link](https://github.com/openai/whisper#available-models-and-languages). '
-                        'Note that the models ending in .en are trained only on English speech and will perform better on English '
-                        'language. Note that the small, medium, and large models may be slow to transcribe and are only recommended '
-                        'if you find the base model to be insufficient. Default: base.')
+                        'IMPORTANT: For Indian accents, use multilingual models (without .en suffix) as they handle accented English better. '
+                        'The .en models are trained only on native English speech. Multilingual models (default: small) work better with '
+                        'regional accents including Indian English. Combine with -l en for best Indian accent recognition. '
+                        'Note that the small, medium, and large models may be slow to transcribe and are only recommended '
+                        'if you find the base model to be insufficient. Default: small (optimized for Indian accents).')
     parser.add_argument('-k', '--key_combination', type=str, default='cmd_l+alt' if platform.system() == 'Darwin' else 'ctrl+alt',
                         help='Specify the key combination to toggle the app. Example: cmd_l+alt for macOS '
                         'ctrl+alt for other platforms. Default: cmd_r+alt (macOS) or ctrl+alt (others).')
-    parser.add_argument('-l', '--language', type=str, default=None,
+    parser.add_argument('-l', '--language', type=str, default='en',
                         help='Specify the two-letter language code (e.g., "en" for English) to improve recognition accuracy. '
-                        'This can be especially helpful for smaller model sizes.  To see the full list of supported languages, '
-                        'check out the official list [here](https://github.com/openai/whisper/blob/main/whisper/tokenizer.py).')
+                        'For Indian English, use "en" with multilingual models (not .en models) for optimal accent recognition. '
+                        'This can be especially helpful for smaller model sizes and regional accents. '
+                        'To see the full list of supported languages, '
+                        'check out the official list [here](https://github.com/openai/whisper/blob/main/whisper/tokenizer.py). '
+                        'Default: "en" (optimized for Indian English accents).')
     parser.add_argument('-t', '--max_time', type=float, default=30,
                         help='Specify the maximum recording time in seconds. The app will automatically stop recording after this duration. '
                         'Default: 30 seconds.')
